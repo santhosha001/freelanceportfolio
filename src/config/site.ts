@@ -6,7 +6,7 @@
  */
 
 export const SITE_CONFIG = {
-  siteUrl: "https://sandy-editorfrnd-portfolio.vercel.app",
+  siteUrl: "https://sandyeditorfrnd.vercel.app",
   brandName: "sandy_editorfrnd",
   creatorName: "sandy_editorfrnd",
   role: "Freelance Video Editor & Poster Designer",
