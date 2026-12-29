@@ -41,9 +41,9 @@ export function Footer() {
 
           {/* Navigation Column */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-sm font-semibold text-ink">
+            <h2 className="text-sm font-semibold text-ink">
               Navigation
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -61,9 +61,9 @@ export function Footer() {
 
           {/* Direct Contact Column */}
           <div className="md:col-span-4 space-y-3">
-            <h3 className="text-sm font-semibold text-ink">
+            <h2 className="text-sm font-semibold text-ink">
               Direct Connect
-            </h3>
+            </h2>
             <div className="space-y-2.5">
               <a
                 href={getMailtoUrl()}

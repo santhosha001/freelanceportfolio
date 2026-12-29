@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Hides the Next.js logo that "npm run dev" shows in the corner.
+  devIndicators: false,
   images: { qualities: [75, 90] },
   async headers() {
     return [

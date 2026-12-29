@@ -39,7 +39,7 @@ export const SITE_CONFIG = {
   // Homepage 16:9 Media Image
   heroMedia: {
     imageUrl: "/images/hero-showcase.jpg",
-    imageAlt: "sandy_editorfrnd, video editor at Work",
+    imageAlt: "sandy_editorfrnd, video editor at work",
     badge: "",
     title: "",
     caption: "",
