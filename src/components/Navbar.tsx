@@ -8,21 +8,26 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Home,
-  User,
-  Scissors,
-  Film,
-  Mail,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import {
+  HomeIcon,
+  MailIcon,
+  PersonIcon,
+  PlayIcon,
+  ScissorsIcon,
+} from "@/components/TabIcons";
+
+// iOS moves its selected capsule on a spring that settles without bouncing.
+const CAPSULE_SPRING = { type: "spring", bounce: 0, duration: 0.4 } as const;
 
 const NAV_LINKS = [
-  { href: "/", label: "Home", shortLabel: "Home", icon: Home },
-  { href: "/about", label: "About Me", shortLabel: "About", icon: User },
-  { href: "/skills", label: "Skills", shortLabel: "Skills", icon: Scissors },
-  { href: "/works", label: "Works", shortLabel: "Works", icon: Film },
-  { href: "/contact", label: "Contact", shortLabel: "Contact", icon: Mail },
+  { href: "/", label: "Home", shortLabel: "Home", icon: HomeIcon },
+  { href: "/about", label: "About Me", shortLabel: "About", icon: PersonIcon },
+  { href: "/skills", label: "Skills", shortLabel: "Skills", icon: ScissorsIcon },
+  { href: "/works", label: "Works", shortLabel: "Works", icon: PlayIcon },
+  { href: "/contact", label: "Contact", shortLabel: "Contact", icon: MailIcon },
 ];
 
 export function Navbar() {
@@ -42,13 +47,50 @@ export function Navbar() {
   // Over the home video the text is beige too.
   const onDark = glassBar || pathname === "/";
 
+  // Pages sit side by side in menu order, so earlier pages pan in from the left.
+  const currentIndex = NAV_LINKS.findIndex((link) =>
+    link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
+  );
+  const transitionTypes = (index: number) =>
+    index < currentIndex ? ["nav-back"] : undefined;
+
+  // The top menu and the phone's bottom bar share the same iOS-style tabs.
+  const tabs = (labelKey: "label" | "shortLabel", capsuleId: string) =>
+    NAV_LINKS.map((link, index) => {
+      const Icon = link.icon;
+      const isActive = index === currentIndex;
+
+      return (
+        <Link
+          key={link.href}
+          href={link.href}
+          transitionTypes={transitionTypes(index)}
+          aria-current={isActive ? "page" : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full py-2 text-[11px] font-medium transition-[color,scale] duration-150 active:scale-[0.96] md:px-1.5 md:py-1.5 md:text-xs lg:min-w-19 lg:px-3 ${
+            isActive ? "text-ink" : "text-ink/80 hover:text-ink"
+          }`}
+        >
+          {isActive && (
+            <motion.span
+              layoutId={capsuleId}
+              transition={CAPSULE_SPRING}
+              className="ios-capsule absolute inset-0 rounded-full"
+            />
+          )}
+          <Icon className="relative h-5 w-5" />
+          <span className="relative">{link[labelKey]}</span>
+        </Link>
+      );
+    });
+
   return (
     <>
       <header
+        style={{ viewTransitionName: "site-header" }}
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-150 ${onDark ? "on-dark" : ""} ${
           glassBar
-            ? "liquid-glass liquid-glass-bar py-3"
-            : "py-5 bg-transparent"
+            ? "liquid-glass liquid-glass-bar py-2"
+            : "py-4 bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -71,56 +113,21 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav
+          <motion.nav
+            layoutRoot
             aria-label="Primary Navigation"
-            className={`hidden md:flex items-center gap-1 rounded-full px-2 py-1.5 ${
-              glassBar
-                ? ""
-                : onDark
-                  ? "liquid-glass"
-                  : "liquid-glass liquid-glass-light"
+            className={`on-dark hidden md:grid grid-cols-5 rounded-full p-1 ${
+              glassBar ? "bg-ink/10" : "liquid-glass liquid-glass-bar"
             }`}
           >
-            {NAV_LINKS.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
-                    isActive
-                      ? "text-ink font-semibold"
-                      : "text-ink/75 hover:text-ink"
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      transition={{
-                        duration: 0.6,
-                        ease: [0.65, 0, 0.35, 1],
-                      }}
-                      className={`absolute left-3 right-3 -bottom-0.5 h-[2px] rounded-full ${
-                        onDark && !glassBar ? "bg-ink" : "bg-signal"
-                      }`}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+            {tabs("label", "nav-capsule")}
+          </motion.nav>
 
           {/* Desktop CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full btn-amber px-4 py-2 text-sm font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-95"
+              className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full btn-amber px-4 py-2 text-sm font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-95"
             >
               <span>Book a Call</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -158,7 +165,7 @@ export function Navbar() {
                 aria-label="Mobile Navigation"
                 className="px-4 pt-3 pb-6 flex flex-col gap-1.5"
               >
-                {NAV_LINKS.map((link) => {
+                {NAV_LINKS.map((link, index) => {
                   const isActive =
                     link.href === "/"
                       ? pathname === "/"
@@ -169,6 +176,7 @@ export function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
+                      transitionTypes={transitionTypes(index)}
                       aria-current={isActive ? "page" : undefined}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-all ${
                         isActive
@@ -198,44 +206,17 @@ export function Navbar() {
         </AnimatePresence>
       </header>
 
-      {/* Static Mobile Bottom Navigation (Outside <header> so it NEVER shifts on scroll) */}
-      <nav
+      {/* Phone tab bar: floating iOS capsule, outside <header> so it never shifts */}
+      <motion.nav
+        layoutRoot
         aria-label="Mobile Bottom Navigation"
-        className="on-dark md:hidden fixed bottom-0 inset-x-0 z-40 liquid-glass liquid-glass-bar px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] "
+        style={{ viewTransitionName: "site-tabs" }}
+        className="on-dark md:hidden fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full liquid-glass liquid-glass-bar p-1"
       >
-        <div className="grid grid-cols-5 items-center">
-          {NAV_LINKS.map((link) => {
-            const Icon = link.icon;
-            const isActive =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-
-            return (
-              <Link
-                key={`mobile-tab-${link.href}`}
-                href={link.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`relative flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-medium transition-colors ${
-                  isActive ? "text-ink" : "text-ink/80 hover:text-ink/85"
-                }`}
-              >
-                {isActive && (
-                  <span className="absolute top-0 h-[2px] w-7 rounded-full bg-signal" />
-                )}
-                <Icon
-                  className={`h-[18px] w-[18px] transition-transform ${
-                    isActive ? "text-signal scale-105" : ""
-                  }`}
-                />
-                <span className={isActive ? "font-semibold" : ""}>
-                  {link.shortLabel}
-                </span>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-5">
+          {tabs("shortLabel", "tab-capsule")}
         </div>
-      </nav>
+      </motion.nav>
     </>
   );
 }

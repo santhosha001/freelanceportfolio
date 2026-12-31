@@ -21,7 +21,7 @@ import {
   PosterSlot,
   ProjectCategory,
 } from "@/data/portfolio";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 // Only finished work is shown. A place appears by itself once its
@@ -265,9 +265,9 @@ export function PortfolioGallery() {
       {/* PART 2: DEDICATED 10-SLOT POSTER DESIGN SECTION */}
       <section className="pt-14 border-t border-ink/15 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95"><CutReveal>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95"><FocusPull>
             Poster Designs
-          </CutReveal></h2>
+          </FocusPull></h2>
           <p className="text-sm font-light text-ink/80 max-w-md">
             Promotional posters, YouTube thumbnails, cover art, and social
             creatives. Click any poster to view it full-size.
@@ -275,7 +275,7 @@ export function PortfolioGallery() {
         </div>
 
         {/* Poster grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="scroll-rise grid grid-cols-2 lg:grid-cols-4 gap-4">
           {VISIBLE_POSTERS.map((poster) => (
             <div
               key={poster.id}

@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   description:
     "Freelance Video Editor & Poster Designer with 2+ years of experience, 10M+ views generated, and 500+ videos crafted. Turning raw footage into stories that connect.",
   icons: {
-    icon: "/images/logo-beige.jpg",
-    shortcut: "/images/logo-beige.jpg",
+    icon: { url: "/images/favicon-round.png", type: "image/png" },
+    shortcut: "/images/favicon-round.png",
     apple: "/images/logo-beige.jpg",
   },
   openGraph: {

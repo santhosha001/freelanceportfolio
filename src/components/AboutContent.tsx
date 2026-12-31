@@ -12,8 +12,9 @@ import {
   Zap,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { Model3D } from "@/components/models/Model3D";
 
 const PURPOSE_STEPS = [
   {
@@ -58,10 +59,10 @@ export function AboutContent() {
             <div
               className="lg:col-span-7"
             >
-              <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 leading-[1.03]"><CutReveal>
+              <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 leading-[1.03]"><FocusPull>
                 Professional Video Editor &amp;{" "}
                 <span className="text-gradient-amber">Poster Designer</span>
-              </CutReveal></h1>
+              </FocusPull></h1>
 
               <p className="mt-6 text-lg sm:text-2xl font-light text-ink/90 leading-relaxed">
                 I specialize in transforming raw content into meaningful,
@@ -118,13 +119,13 @@ export function AboutContent() {
       <section className="py-20 sm:py-24 border-t border-ink/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95"><CutReveal>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95"><FocusPull>
               Every video is designed with a{" "}
               clear purpose
-            </CutReveal></h2>
+            </FocusPull></h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="scroll-rise grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {PURPOSE_STEPS.map((step) => {
               const Icon = step.icon;
               return (
@@ -149,6 +150,7 @@ export function AboutContent() {
                 </div>
               );
             })}
+            <Model3D kind="reel" className="h-60 md:h-full md:min-h-56" />
           </div>
         </div>
       </section>

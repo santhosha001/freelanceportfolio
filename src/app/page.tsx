@@ -7,13 +7,14 @@ import { HeroMediaShowcase } from "@/components/HeroMediaShowcase";
 import { TimelineStrip } from "@/components/TimelineStrip";
 import { HeroScrubVideo } from "@/components/HeroScrubVideo";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { Model3D } from "@/components/models/Model3D";
 import {
   HolographicWireframeIcon,
   HoloIconVariant,
 } from "@/components/HolographicWireframeIcon";
-import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
+import { PORTFOLIO_PROJECTS, POSTER_SLOTS } from "@/data/portfolio";
 
 const SERVICES: Array<{
   title: string;
@@ -58,6 +59,18 @@ const SERVICES: Array<{
   },
 ];
 
+// The 3D phone plays the short previews of the real reels, one after another.
+const PHONE_CLIPS = PORTFOLIO_PROJECTS.flatMap((p) =>
+  p.previewUrl && p.thumbnailUrl
+    ? [{ video: p.previewUrl, thumbnail: p.thumbnailUrl }]
+    : []
+).slice(0, 4);
+const PHONE_POSTERS = POSTER_SLOTS.flatMap((p) =>
+  p.imageUrl
+    ? [`/_next/image?url=${encodeURIComponent(p.imageUrl)}&w=640&q=75`]
+    : []
+).slice(0, 2);
+
 export default function HomePage() {
   const featuredWorks = PORTFOLIO_PROJECTS.slice(0, 3);
 
@@ -72,15 +85,16 @@ export default function HomePage() {
       {/* 2. HERO TEXT & 16:9 WORKSPACE SECTION */}
       <section className="relative pt-6 pb-16 sm:pt-10 sm:pb-24">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid items-center gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_25rem]">
           <div className="max-w-4xl">
             <div className="overflow-hidden">
               <h1
                 className="font-display text-5xl sm:text-7xl lg:text-[4.75rem] font-bold tracking-[-0.04em] leading-[1.03] text-ink"
-              ><CutReveal>
+              ><FocusPull>
                 Turning Raw Footage Into{" "}
                 <span className="text-gradient-amber">Stories</span> That
                 Connect.
-              </CutReveal></h1>
+              </FocusPull></h1>
             </div>
 
             <div
@@ -124,9 +138,16 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          <Model3D
+            kind="phone"
+            clips={PHONE_CLIPS}
+            posters={PHONE_POSTERS}
+            className="mx-auto h-[22rem] w-full max-w-md sm:h-[27rem] lg:h-[30rem] xl:h-[34rem]"
+          />
+          </div>
 
           {/* Dedicated 16:9 Image Showcase */}
-          <div className="pt-2">
+          <div className="scroll-grow pt-2">
             <HeroMediaShowcase />
           </div>
         </div>
@@ -136,17 +157,17 @@ export default function HomePage() {
       <section className="relative py-16 sm:py-24 border-t border-ink/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-ink/95"><CutReveal>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-ink/95"><FocusPull>
               Numbers that speak for{" "}
               every frame
-            </CutReveal></h2>
+            </FocusPull></h2>
             <p className="text-sm font-medium text-ink/80 max-w-md">
               Built through retention-focused pacing, intentional sound design,
               and thumb-stopping visual identity.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="scroll-rise grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <AnimatedCounter
               target={10}
               suffix="M+"
@@ -180,9 +201,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-ink/95"><CutReveal>
+              <h2 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-ink/95"><FocusPull>
                 Works I Can Do
-              </CutReveal></h2>
+              </FocusPull></h2>
               <p className="text-sm sm:text-base font-medium text-ink/75">
                 A unified creative stack across editing, motion, color, and
                 poster design.
@@ -198,7 +219,7 @@ export default function HomePage() {
           </div>
 
           {/* 3-col desktop, horizontal stacked cards on tablet, stacked on phone */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="scroll-rise grid grid-cols-1 lg:grid-cols-3 gap-4">
             {SERVICES.map((service) => (
               <div
                 key={service.title}
@@ -228,10 +249,10 @@ export default function HomePage() {
       <section className="relative py-20 sm:py-28 border-t border-ink/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-ink/95"><CutReveal>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-ink/95"><FocusPull>
               Recent Creative{" "}
               Highlights
-            </CutReveal></h2>
+            </FocusPull></h2>
             <Link
               href="/works"
               className="btn-amber-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all"
@@ -241,7 +262,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="scroll-rise grid grid-cols-1 md:grid-cols-3 gap-5">
             {featuredWorks.map((work) => (
               <Link key={work.id} href="/works" className="block">
                 <Tilt3DCard maxTilt={7} className="group rounded-xl">

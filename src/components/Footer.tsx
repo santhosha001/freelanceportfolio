@@ -18,7 +18,7 @@ const FOOTER_LINKS = [
 export function Footer() {
   return (
     <footer className="on-dark relative z-10 border-t border-ink/20 bg-[#111111] text-ink overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:pb-20">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-28 md:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ink/15">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">

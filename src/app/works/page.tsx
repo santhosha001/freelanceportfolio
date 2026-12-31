@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
 export const metadata: Metadata = {
@@ -17,10 +17,10 @@ export default function WorksPage() {
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4">
-            <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.045em] text-ink/95"><CutReveal>
+            <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.045em] text-ink/95"><FocusPull>
               Selected{" "}
               <span className="text-gradient-amber">Works &amp; Reels</span>
-            </CutReveal></h1>
+            </FocusPull></h1>
             <p className="text-base sm:text-lg font-light text-ink/80 leading-relaxed">
               Video edits and poster designs spanning short-form reels, long-form storytelling, kinetic motion
               graphics, brand commercials, and poster creatives.

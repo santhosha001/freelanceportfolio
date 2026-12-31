@@ -32,7 +32,8 @@ export function TimelineScrubber() {
   return (
     <div
       aria-hidden="true"
-      className="on-dark pointer-events-none fixed inset-x-0 bottom-[calc(3.55rem+max(0.45rem,env(safe-area-inset-bottom)))] z-[45] flex h-[3px] items-stretch bg-[#111111] md:bottom-0 md:h-8 md:border-t md:border-ink/20"
+      style={{ viewTransitionName: "site-timeline" }}
+      className="on-dark pointer-events-none fixed inset-x-0 bottom-0 z-[45] flex h-[3px] items-stretch bg-[#111111] md:bottom-0 md:h-8 md:border-t md:border-ink/20"
     >
       <span className="hidden w-32 shrink-0 items-center justify-center border-r border-ink/20 font-mono-code text-xs tabular-nums text-ink md:flex">
         <span ref={timecode}>00:00:00:00</span>

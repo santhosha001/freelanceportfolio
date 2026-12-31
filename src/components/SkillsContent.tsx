@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
+import { Model3D } from "@/components/models/Model3D";
 import {
   HolographicWireframeIcon,
   HoloIconVariant,
@@ -120,10 +121,10 @@ export function SkillsContent() {
       <section className="relative pb-14">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-4">
-            <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 max-w-4xl leading-[1.03]"><CutReveal>
+            <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 max-w-4xl leading-[1.03]"><FocusPull>
               Craft, Motion &amp;{" "}
               <span className="text-gradient-amber">Retention</span> Science
-            </CutReveal></h1>
+            </FocusPull></h1>
             <p className="text-base sm:text-lg font-light text-ink/80 max-w-2xl leading-relaxed">
               Every skill in my toolkit is focused on one outcome: making your
               content impossible to ignore and effortless to watch.
@@ -164,7 +165,7 @@ export function SkillsContent() {
       {/* Interactive Skills Cards Grid */}
       <section className="py-14 sm:py-20 border-t border-ink/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="scroll-rise grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleGroups.map((group) => (
               <motion.div
                 key={group.id}
@@ -201,6 +202,12 @@ export function SkillsContent() {
                 </div>
               </motion.div>
             ))}
+            {activeGroup === "all" && (
+              <Model3D
+                kind="camera"
+                className="h-64 md:h-full md:min-h-72"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -210,10 +217,10 @@ export function SkillsContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-5">
-              <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95 leading-tight"><CutReveal>
+              <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-ink/95 leading-tight"><FocusPull>
                 Content Strategy &amp;{" "}
                 Creator Guidance
-              </CutReveal></h2>
+              </FocusPull></h2>
               <p className="text-ink/80 font-light leading-relaxed">
                 Great editing starts before you hit record. Alongside
                 post-production, I partner with creators and brands to refine
@@ -230,7 +237,7 @@ export function SkillsContent() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="lg:col-span-7 scroll-rise grid grid-cols-1 sm:grid-cols-2 gap-4">
               {STRATEGY_PILLARS.map((pillar) => (
                 <div key={pillar.title}>
                   <div className="h-full rounded-xl">

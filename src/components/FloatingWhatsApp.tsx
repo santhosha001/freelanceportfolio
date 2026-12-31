@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export function FloatingWhatsApp() {
   return (
-    <aside aria-label="Quick contact" className="fixed bottom-20 right-4 md:bottom-14 md:right-7 z-50 flex items-center gap-3 group">
+    <aside aria-label="Quick contact" style={{ viewTransitionName: "site-whatsapp" }} className="fixed bottom-[calc(5.25rem+max(0.75rem,env(safe-area-inset-bottom)))] right-4 md:bottom-14 md:right-7 z-50 flex items-center gap-3 group">
       {/* Hover Tooltip (desktop) */}
       <span className="on-dark pointer-events-none hidden sm:inline-flex items-center rounded-full liquid-glass px-3.5 py-1.5 text-xs font-medium text-ink opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
         Chat on WhatsApp

@@ -11,26 +11,33 @@ import {
 import { SITE_CONFIG, getWhatsAppUrl, getMailtoUrl } from "@/config/site";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { InstagramIcon } from "@/components/InstagramIcon";
-import { CutReveal } from "@/components/CutReveal";
+import { FocusPull } from "@/components/FocusPull";
+import { Model3D } from "@/components/models/Model3D";
 
 export function ContactContent() {
   return (
     <div className="pt-28 sm:pt-36 pb-24 min-h-screen relative">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
+        <div className="flex items-center justify-between gap-10">
         <div
           className="max-w-3xl space-y-4"
         >
-          <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 leading-[1.03]"><CutReveal>
+          <h1 className="font-display text-5xl sm:text-7xl font-medium tracking-[-0.04em] text-ink/95 leading-[1.03]"><FocusPull>
             Let&apos;s Create Something{" "}
             <span className="text-gradient-amber">Amazing.</span>
-          </CutReveal></h1>
+          </FocusPull></h1>
 
           <p className="text-base sm:text-lg font-light text-ink/80 leading-relaxed">
             I&apos;m here and ready to turn your creative ideas into impactful
             visual content. Let&apos;s connect, discuss your vision, and bring
             your next project to life.
           </p>
+        </div>
+          <Model3D
+            kind="clapper"
+            className="hidden h-72 w-80 shrink-0 lg:block"
+          />
         </div>
 
         {/* TOP ROW: Project Enquiry Form & Book a Strategy Call */}
